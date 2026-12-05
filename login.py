@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import messagebox
 from database import Database
 
-
 class LoginWindow:
     def __init__(self, root, db):
         self.root = root
@@ -85,7 +84,7 @@ class LoginWindow:
             tema = self.theme_var.get() if tema_guardado is None else tema_guardado
             self.root.usuario_logado = username
             self.root.tema_preferido = tema
-            self.root.destroy()
+            self.root.quit()
         else:
             messagebox.showerror("Error", "Usuario o contraseña incorrectos")
 

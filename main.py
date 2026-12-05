@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 from database import Database
+from login import LoginApp
 
 
 class MainWindow:
@@ -102,5 +103,29 @@ class MainWindow:
         self.window.destroy()
         self.root.quit()
 
+    def _on_cerrar(self):
+        self._cerrar_sesion()
+
     def run(self):
         self.window.mainloop()
+
+
+def main():
+    root = tk.Tk()
+    db = Database()
+    try:
+        root.protocol("WM_DELETE_WINDOW", root.quit)
+        login_app = LoginApp(root, db)
+        login_app.run()
+
+        usuario, tema = login_app.get_user_data()
+        if usuario is not None:
+            root.withdraw()
+            MainWindow(root, db, usuario, tema).run()
+    finally:
+        db.cerrar()
+        root.destroy()
+
+
+if __name__ == "__main__":
+    main()
