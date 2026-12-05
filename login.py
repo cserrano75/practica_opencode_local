@@ -14,30 +14,30 @@ class LoginWindow:
         self.root.resizable(False, False)
 
         self._crear_widgets()
-        self._aplicar_tema_inicial()
+        self._aplicar_tema()
 
     def _crear_widgets(self):
-        frame = tk.LabelFrame(self.root, text="Ingreso de Usuario", padx=20, pady=20)
-        frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        self.frame = tk.LabelFrame(self.root, text="Ingreso de Usuario", padx=20, pady=20)
+        self.frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
 
-        tk.Label(frame, text="Usuario:").grid(row=0, column=0, sticky="w", pady=5)
-        self.entry_usuario = tk.Entry(frame, width=30)
+        tk.Label(self.frame, text="Usuario:").grid(row=0, column=0, sticky="w", pady=5)
+        self.entry_usuario = tk.Entry(self.frame, width=30)
         self.entry_usuario.grid(row=0, column=1, pady=5)
 
-        tk.Label(frame, text="Contraseña:").grid(row=1, column=0, sticky="w", pady=5)
-        self.entry_pass = tk.Entry(frame, width=30, show="*")
+        tk.Label(self.frame, text="Contraseña:").grid(row=1, column=0, sticky="w", pady=5)
+        self.entry_pass = tk.Entry(self.frame, width=30, show="*")
         self.entry_pass.grid(row=1, column=1, pady=5)
 
-        tk.Checkbutton(frame, text="Modo oscuro", variable=self.theme_var,
+        tk.Checkbutton(self.frame, text="Modo oscuro", variable=self.theme_var,
                        command=self._cambiar_tema).grid(row=2, column=0, columnspan=2, pady=10)
 
-        tk.Button(frame, text="Iniciar Sesión", bg="#4CAF50", fg="white",
+        tk.Button(self.frame, text="Iniciar Sesión", bg="#4CAF50", fg="white",
                   command=self._intentar_login).grid(row=3, column=0, columnspan=2, pady=10, sticky="ew")
 
-        tk.Button(frame, text="Registrarse", bg="#2196F3", fg="white",
+        tk.Button(self.frame, text="Registrarse", bg="#2196F3", fg="white",
                   command=self._abrir_registro).grid(row=4, column=0, columnspan=2, pady=5, sticky="ew")
 
-        self.status = tk.Label(frame, text="", fg="green")
+        self.status = tk.Label(self.frame, text="", fg="green")
         self.status.grid(row=5, column=0, columnspan=2, pady=5)
 
     def _aplicar_tema(self):
